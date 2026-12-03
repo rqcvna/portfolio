@@ -366,10 +366,30 @@
       </details>
     </section>
 
-    <footer>
+<footer>
       &copy; 2026 CHHORY Vathana. All rights reserved.
     </footer>
   </main>
+
+  <script>
+    const copyBtn = document.getElementById('copy-pgp');
+    const pgpBox = document.getElementById('pgp-text');
+    let pgpCache = '';
+
+    fetch('/pgp.asc')
+      .then(r => r.text())
+      .then(text => {
+        pgpCache = text.trim();
+        pgpBox.textContent = pgpCache;
+      });
+
+    copyBtn.addEventListener('click', async () => {
+      if (!pgpCache) return;
+      await navigator.clipboard.writeText(pgpCache);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy PGP Key'; }, 2000);
+    });
+  </script>
 
 </body>
 </html>
