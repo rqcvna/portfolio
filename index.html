@@ -10,15 +10,39 @@
       --bg: #fbf9f6;
       --surface: #f5f0e8;
       --sidebar: #d8c8b8;
+      --sidebar-border: #c7b4a2;
       --sidebar-text: #332922;
       --sidebar-muted: #5c4e43;
       --text: #332922;
       --text-muted: #6e6156;
       --accent: #967458;
+      --accent-hover: #7d5e45;
       --border: #e8e0d5;
+      --btn-outline-border: #cbbeb0;
+      --btn-primary-text: #ffffff;
+      --footer-text: #8a7f75;
     }
 
-    * {
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161412;
+        --surface: #211d1a;
+        --sidebar: #1d1916;
+        --sidebar-border: #332d28;
+        --sidebar-text: #f3efe9;
+        --sidebar-muted: #b5aba0;
+        --text: #f3efe9;
+        --text-muted: #b5aba0;
+        --accent: #c69c79;
+        --accent-hover: #d4b092;
+        --border: #332d28;
+        --btn-outline-border: #473f38;
+        --btn-primary-text: #161412;
+        --footer-text: #9a9086;
+      }
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -50,7 +74,7 @@
       top: 0;
       bottom: 0;
       left: 0;
-      border-right: 1px solid #c7b4a2;
+      border-right: 1px solid var(--sidebar-border);
     }
 
     .profile {
@@ -62,9 +86,9 @@
       height: 96px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(51, 41, 34, 0.18);
+      border: 2px solid rgba(150, 116, 88, 0.35);
       margin-bottom: 1.1rem;
-      background-color: #c7b4a2;
+      background-color: var(--surface);
     }
 
     .profile h1 {
@@ -105,7 +129,7 @@
     }
 
     nav a:hover {
-      background-color: rgba(51, 41, 34, 0.07);
+      background-color: rgba(150, 116, 88, 0.16);
     }
 
     /* Main Content */
@@ -227,19 +251,19 @@
 
     .btn-primary {
       background-color: var(--accent);
-      color: #ffffff;
+      color: var(--btn-primary-text);
       border: 1px solid var(--accent);
     }
 
     .btn-primary:hover {
-      background-color: #7d5e45;
-      border-color: #7d5e45;
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     .btn-outline {
       background-color: transparent;
       color: var(--text);
-      border: 1px solid #cbbeb0;
+      border: 1px solid var(--btn-outline-border);
     }
 
     .btn-outline:hover {
@@ -249,7 +273,7 @@
     footer {
       padding-top: 1.5rem;
       font-size: 0.82rem;
-      color: #8a7f75;
+      color: var(--footer-text);
     }
 
     /* Responsive */
@@ -262,7 +286,7 @@
         width: 100%;
         padding: 2rem 1.5rem;
         border-right: none;
-        border-bottom: 1px solid #c7b4a2;
+        border-bottom: 1px solid var(--sidebar-border);
       }
       nav {
         margin: 1.5rem 0 1rem;
@@ -338,7 +362,7 @@
       <ul class="facts">
         <li>I prefer dynamic, non-routine problem solving over repetitive desk checklists—every administrative puzzle has its own logic.</li>
         <li>Outside of law and governance, I enjoy reading philosophy and debating what actually makes someone a "philosopher."</li>
-        <li>I have strong opinions about ergonomics: laptops should never have touchscreens—Steve Jobs got that right. But the Apple Magic Mouse? He got that wrong. </li>
+        <li>I have strong opinions about ergonomics: laptops should never have touchscreens—Steve Jobs got that right. But the Apple Magic Mouse? He got that wrong.</li>
         <li>I have twenty plus years of experience in sleeping; and drink much coffee.</li>
         <li>Keen on solo travel and self-taught projects—I enjoy figuring out new places and new skills on my own.</li>
       </ul>
@@ -352,17 +376,19 @@
       </div>
     </section>
 
-<div class="actions">
+    <section id="contact">
+      <h3>Contact</h3>
+      <div class="actions">
         <a href="mailto:vathana@chhoryvathana.com" class="btn btn-primary">Email Me</a>
         <a href="https://mastodon.social/@vathanac" rel="me noopener noreferrer" target="_blank" class="btn btn-outline">Mastodon</a>
         <a href="/pgp.asc" download="chhoryvathana-pgp.asc" class="btn btn-outline">Download PGP Key</a>
       </div>
+    </section>
 
-<footer>
+    <footer>
       &copy; 2026 CHHORY Vathana. Built with curiosity.
     </footer>
   </main>
-
 
 </body>
 </html>
