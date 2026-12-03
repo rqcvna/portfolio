@@ -203,6 +203,28 @@
       line-height: 1.5;
     }
 
+    /* Fun Facts List */
+    .facts {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .facts li {
+      position: relative;
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .facts li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
     /* Buttons */
     .actions {
       display: flex;
@@ -295,7 +317,8 @@
       <nav>
         <ul>
           <li><a href="#about">About</a></li>
-          <li><a href="#focus">Focus Areas</a></li>
+          <li><a href="#work">What I Do</a></li>
+          <li><a href="#facts">Fun Facts</a></li>
           <li><a href="#writing">Writing</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -313,30 +336,40 @@
     <section id="about">
       <div class="eyebrow">Profile</div>
       <h2>CHHORY Vathana</h2>
-      <p>I am an International Relations graduate from the Royal School of Administration in Cambodia, focusing on public international law, sub-national administrative governance, and intersectoral coordination.</p>
-      <p>My work bridges legal frameworks with practical public administration, policy analysis, and cross-border cooperation.</p>
+      <p>I am an International Relations graduate from the Royal School of Administration in Cambodia, working at the intersection of public international law, sub-national governance, and intersectoral coordination.</p>
+      <p>I enjoy untangling complex administrative and legal problems—turning policy frameworks into practical, clear coordination on the ground.</p>
     </section>
 
-    <section id="focus">
-      <h3>Focus Areas</h3>
+    <section id="work">
+      <h3>What I Do</h3>
       <div class="grid">
         <div class="card">
-          <h4>Public International Law</h4>
-          <p>State responsibility, attribution standards, treaty interpretation, and international dispute settlement.</p>
+          <h4>Legal &amp; Policy Analysis</h4>
+          <p>Researching public international law, state responsibility standards, and treaty interpretation—and translating dense legal texts into clear briefs.</p>
         </div>
         <div class="card">
-          <h4>Sub-National Governance</h4>
-          <p>Unified sub-national administration procedures, executive decision support, and institutional reform.</p>
+          <h4>Administrative Drafting &amp; Coordination</h4>
+          <p>Drafting formal memos, supporting executive decision-making, and aligning joint working groups across departments.</p>
         </div>
         <div class="card">
-          <h4>Intersectoral Coordination</h4>
-          <p>Joint working groups, inter-agency policy alignment, and non-routine administrative problem solving.</p>
+          <h4>Cross-Border &amp; Field Operations</h4>
+          <p>Facilitating provincial bilateral meetings, border transit logistics, and practical coordination with international partners.</p>
         </div>
         <div class="card">
-          <h4>Cross-Border Cooperation</h4>
-          <p>Provincial bilateral engagement, border transit facilitation, and regional development coordination.</p>
+          <h4>Digital Workflows &amp; Web Publishing</h4>
+          <p>Building clean static websites, configuring custom domain authentication, and organizing structured research archives.</p>
         </div>
       </div>
+    </section>
+
+    <section id="facts">
+      <h3>A Few Fun Facts</h3>
+      <ul class="facts">
+        <li>I prefer dynamic, non-routine problem solving over repetitive desk checklists—every administrative puzzle has its own logic.</li>
+        <li>Outside of law and governance, I enjoy reading philosophy and debating what actually makes someone a "philosopher."</li>
+        <li>I have a strong opinion on ergonomics: laptops should never have touchscreens (Steve Jobs got that one right).</li>
+        <li>I appreciate minimalist design, clean DNS records (SPF, DKIM, DMARC), and tools that stay out of the way.</li>
+      </ul>
     </section>
 
     <section id="writing">
