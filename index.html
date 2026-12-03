@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHHORY Vathana</title>
-  <meta name="description" content="CHHORY Vathana — International Relations, Public International Law, and Sub-National Governance." />
+  <meta name="description" content="CHHORY Vathana — Law & Administration, Public International Law, and Sub-National Governance." />
   <style>
     :root {
       --bg: #faf8f5;
-      --surface: #f3efe9;
-      --sidebar: #5c4938;
-      --sidebar-text: #f4efe6;
-      --sidebar-muted: #dfd4c7;
+      --surface: #f4efe8;
+      --sidebar: #c4a88e;
+      --sidebar-text: #2a211b;
+      --sidebar-muted: #4a3c31;
       --text: #2e2620;
       --text-muted: #665b52;
-      --accent: #7c5c43;
+      --accent: #8c6648;
       --border: #e6dfd5;
     }
 
@@ -50,6 +50,7 @@
       top: 0;
       bottom: 0;
       left: 0;
+      border-right: 1px solid #b5977c;
     }
 
     .profile {
@@ -61,9 +62,9 @@
       height: 96px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(42, 33, 27, 0.2);
       margin-bottom: 1.1rem;
-      background-color: #4a3b2d;
+      background-color: #b09379;
     }
 
     .profile h1 {
@@ -71,6 +72,7 @@
       font-weight: 600;
       letter-spacing: 0.02em;
       margin-bottom: 0.35rem;
+      color: var(--sidebar-text);
     }
 
     .profile p {
@@ -98,11 +100,12 @@
       color: var(--sidebar-text);
       text-decoration: none;
       font-size: 0.95rem;
+      font-weight: 500;
       transition: background-color 0.15s ease;
     }
 
     nav a:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: rgba(42, 33, 27, 0.08);
     }
 
     .sidebar-links {
@@ -119,8 +122,8 @@
     }
 
     .sidebar-links a:hover {
-      color: #ffffff;
-      border-bottom-color: #ffffff;
+      color: var(--sidebar-text);
+      border-bottom-color: var(--sidebar-text);
     }
 
     /* Main Content */
@@ -219,14 +222,14 @@
     }
 
     .btn-primary {
-      background-color: var(--sidebar);
+      background-color: var(--accent);
       color: #ffffff;
-      border: 1px solid var(--sidebar);
+      border: 1px solid var(--accent);
     }
 
     .btn-primary:hover {
-      background-color: #46372a;
-      border-color: #46372a;
+      background-color: #735137;
+      border-color: #735137;
     }
 
     .btn-outline {
@@ -254,6 +257,8 @@
         position: static;
         width: 100%;
         padding: 2rem 1.5rem;
+        border-right: none;
+        border-bottom: 1px solid #b5977c;
       }
       nav {
         margin: 1.5rem 0 1rem;
@@ -284,7 +289,7 @@
       <div class="profile">
         <img class="avatar" src="images/avatar.jpg" alt="CHHORY Vathana" onerror="this.style.display='none'" />
         <h1>CHHORY Vathana</h1>
-        <p>International Relations &amp; Public Administration</p>
+        <p>Law &amp; Administration</p>
       </div>
 
       <nav>
