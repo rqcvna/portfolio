@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHHORY Vathana</title>
   <meta name="description" content="CHHORY Vathana — Law & Administration, Public International Law, and Sub-National Governance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,400;0,600;1,400&family=Moul&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fbf9f6;
@@ -21,6 +24,9 @@
       --btn-outline-border: #cbbeb0;
       --btn-primary-text: #ffffff;
       --footer-text: #8a7f75;
+      --font-en-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-km-body: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+      --font-km-display: "Moul", "Khmer OS Muol Light", "Kantumruy Pro", serif;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -53,12 +59,16 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-en-sans), var(--font-km-body);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
       display: flex;
       min-height: 100vh;
+    }
+
+    html[lang="km"] body {
+      line-height: 1.85;
     }
 
     /* Sidebar */
@@ -106,7 +116,7 @@
     }
 
     nav {
-      margin: 2.5rem 0;
+      margin: 2rem 0 1.25rem;
     }
 
     nav ul {
@@ -129,6 +139,29 @@
     }
 
     nav a:hover {
+      background-color: rgba(150, 116, 88, 0.16);
+    }
+
+    .lang-switch {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--sidebar-text);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      font-family: var(--font-en-sans), var(--font-km-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-btn:hover {
       background-color: rgba(150, 116, 88, 0.16);
     }
 
@@ -160,6 +193,12 @@
       margin-bottom: 0.5rem;
     }
 
+    html[lang="km"] .eyebrow {
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-km-body);
+    }
+
     h2 {
       font-size: 1.85rem;
       font-weight: 600;
@@ -171,6 +210,13 @@
       font-size: 1.25rem;
       font-weight: 600;
       margin-bottom: 1rem;
+    }
+
+    html[lang="km"] h2,
+    html[lang="km"] h3 {
+      font-family: var(--font-km-display), var(--font-km-body);
+      font-weight: 400;
+      line-height: 1.65;
     }
 
     p {
@@ -204,9 +250,19 @@
       margin-bottom: 0.3rem;
     }
 
+    html[lang="km"] .card h4 {
+      font-family: var(--font-km-body);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
     .card p {
       font-size: 0.88rem;
       line-height: 1.5;
+    }
+
+    html[lang="km"] .card p {
+      line-height: 1.8;
     }
 
     /* Fun Facts List */
@@ -221,6 +277,10 @@
       color: var(--text-muted);
       font-size: 0.94rem;
       margin-bottom: 0.65rem;
+    }
+
+    html[lang="km"] .facts li {
+      line-height: 1.85;
     }
 
     .facts li::before {
@@ -316,79 +376,123 @@
     <div>
       <div class="profile">
         <img class="avatar" src="images/avatar.jpg" alt="CHHORY Vathana" onerror="this.style.display='none'" />
-        <h1>CHHORY Vathana</h1>
-        <p>Law &amp; Administration</p>
+        <h1 data-en="CHHORY Vathana" data-km="ឈរ វឌ្ឍនា">CHHORY Vathana</h1>
+        <p data-en="Law &amp; Administration" data-km="ច្បាប់ និងរដ្ឋបាល">Law &amp; Administration</p>
       </div>
 
       <nav>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#work">What I Do</a></li>
-          <li><a href="#facts">Fun Facts</a></li>
-          <li><a href="#writing">Writing</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about" data-en="About" data-km="អំពីខ្ញុំ">About</a></li>
+          <li><a href="#work" data-en="What I Do" data-km="ការងារនិងជំនាញ">What I Do</a></li>
+          <li><a href="#facts" data-en="Fun Facts" data-km="រឿងគួរឱ្យចាប់អារម្មណ៍">Fun Facts</a></li>
+          <li><a href="#writing" data-en="Writing" data-km="សំណេរនិងអត្ថបទ">Writing</a></li>
+          <li><a href="#contact" data-en="Contact" data-km="ទំនាក់ទំនង">Contact</a></li>
         </ul>
       </nav>
+
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language between English and Khmer">
+          EN → ខ្មែរ
+        </button>
+      </div>
     </div>
   </aside>
 
   <main>
     <section id="about">
-      <div class="eyebrow">Profile</div>
-      <h2>CHHORY Vathana</h2>
-      <p>Hello there</p>
+      <div class="eyebrow" data-en="Profile" data-km="ប្រវត្តិសង្ខេប">Profile</div>
+      <h2 data-en="CHHORY Vathana" data-km="ឈរ វឌ្ឍនា">CHHORY Vathana</h2>
+      <p data-en="Hello there" data-km="សួស្តី">Hello there</p>
     </section>
 
     <section id="work">
-      <h3>What I Do</h3>
+      <h3 data-en="What I Do" data-km="ការងារនិងជំនាញ">What I Do</h3>
       <div class="grid">
         <div class="card">
-          <h4>Legal &amp; Policy Analysis</h4>
-          <p>Researching public international law, state responsibility standards, and treaty interpretation—and translating dense legal texts into clear briefs.</p>
+          <h4 data-en="Legal &amp; Policy Analysis" data-km="ការវិភាគច្បាប់ និងគោលនយោបាយ">Legal &amp; Policy Analysis</h4>
+          <p data-en="Researching public international law, state responsibility standards, and treaty interpretation—and translating dense legal texts into clear briefs." data-km="ស្រាវជ្រាវច្បាប់អន្តរជាតិសាធារណៈ បទដ្ឋានការទទួលខុសត្រូវរបស់រដ្ឋ និងការបកស្រាយសន្ធិសញ្ញា ព្រមទាំងប្រែក្លាយឯកសារច្បាប់ស្មុគស្មាញឱ្យទៅជាសេចក្តីសង្ខេបច្បាស់លាស់។">Researching public international law, state responsibility standards, and treaty interpretation—and translating dense legal texts into clear briefs.</p>
         </div>
         <div class="card">
-          <h4>Administrative Drafting &amp; Coordination</h4>
-          <p>Drafting formal memos, supporting executive decision-making, and aligning joint working groups across departments.</p>
+          <h4 data-en="Administrative Drafting &amp; Coordination" data-km="ការព្រាងលិខិតរដ្ឋបាល និងការសម្របសម្រួល">Administrative Drafting &amp; Coordination</h4>
+          <p data-en="Drafting formal memos, supporting executive decision-making, and aligning joint working groups across departments." data-km="ព្រាងកំណត់ហេតុផ្លូវការ គាំទ្រការសម្រេចចិត្តថ្នាក់ដឹកនាំ និងសម្របសម្រួលក្រុមការងារចម្រុះឆ្លងផ្នែក។">Drafting formal memos, supporting executive decision-making, and aligning joint working groups across departments.</p>
         </div>
         <div class="card">
-          <h4>Cross-Border &amp; Field Operations</h4>
-          <p>Facilitating provincial bilateral meetings, border transit logistics, and practical coordination with international partners.</p>
+          <h4 data-en="Cross-Border &amp; Field Operations" data-km="ប្រតិបត្តិការព្រំដែន និងការងារមូលដ្ឋាន">Cross-Border &amp; Field Operations</h4>
+          <p data-en="Facilitating provincial bilateral meetings, border transit logistics, and practical coordination with international partners." data-km="សម្របសម្រួលកិច្ចប្រជុំទ្វេភាគីថ្នាក់ខេត្ត ភស្តុភារឆ្លងកាត់ព្រំដែន និងកិច្ចសហប្រតិបត្តិការជាក់ស្តែងជាមួយដៃគូអន្តរជាតិ។">Facilitating provincial bilateral meetings, border transit logistics, and practical coordination with international partners.</p>
         </div>
       </div>
     </section>
 
     <section id="facts">
-      <h3>A Few Fun Facts</h3>
+      <h3 data-en="A Few Fun Facts" data-km="រឿងគួរឱ្យចាប់អារម្មណ៍មួយចំនួន">A Few Fun Facts</h3>
       <ul class="facts">
-        <li>I prefer dynamic, non-routine problem solving over repetitive desk checklists—every administrative puzzle has its own logic.</li>
-        <li>Outside of law and governance, I enjoy reading philosophy and debating what actually makes someone a "philosopher."</li>
-        <li>I have strong opinions about ergonomics: laptops should never have touchscreens—Steve Jobs got that right. But the Apple Magic Mouse? He got that wrong.</li>
-        <li>I have twenty plus years of experience in sleeping; and drink much coffee.</li>
-        <li>Keen on solo travel and self-taught projects—I enjoy figuring out new places and new skills on my own.</li>
+        <li data-en="I prefer dynamic, non-routine problem solving over repetitive desk checklists—every administrative puzzle has its own logic." data-km="ខ្ញុំចូលចិត្តការដោះស្រាយបញ្ហាដែលមានភាពរស់រវើក និងមិនដដែលៗ ជាងការធ្វើតាមបញ្ជីការងារការិយាល័យដដែលៗ—រាល់បញ្ហារដ្ឋបាលនីមួយៗសុទ្ធតែមានតក្កវិជ្ជារបស់វា។">I prefer dynamic, non-routine problem solving over repetitive desk checklists—every administrative puzzle has its own logic.</li>
+        <li data-en="Outside of law and governance, I enjoy reading philosophy and debating what actually makes someone a &quot;philosopher.&quot;" data-km="ក្រៅពីច្បាប់ និងអភិបាលកិច្ច ខ្ញុំចូលចិត្តអានទស្សនវិជ្ជា និងជជែកពិភាក្សាអំពីអ្វីដែលធ្វើឱ្យមនុស្សម្នាក់ក្លាយជា «ទស្សនវិទូ» ពិតប្រាកដ។">Outside of law and governance, I enjoy reading philosophy and debating what actually makes someone a "philosopher."</li>
+        <li data-en="I have strong opinions about ergonomics: laptops should never have touchscreens—Steve Jobs got that right. But the Apple Magic Mouse? He got that wrong." data-km="ខ្ញុំមានទស្សនៈច្បាស់លាស់លើផាសុកភាពការងារ (Ergonomics)៖ កុំព្យូទ័រយួរដៃមិនគួរមានអេក្រង់ប៉ះទេ—Steve Jobs ត្រូវត្រង់ចំណុចនេះ ប៉ុន្តែ Apple Magic Mouse វិញ គាត់គិតខុស។">I have strong opinions about ergonomics: laptops should never have touchscreens—Steve Jobs got that right. But the Apple Magic Mouse? He got that wrong.</li>
+        <li data-en="I have twenty plus years of experience in sleeping; and drink much coffee." data-km="ខ្ញុំមានបទពិសោធន៍គេងជាងម្ភៃឆ្នាំមកហើយ ហើយផឹកកាហ្វេច្រើន។">I have twenty plus years of experience in sleeping; and drink much coffee.</li>
+        <li data-en="Keen on solo travel and self-taught projects—I enjoy figuring out new places and new skills on my own." data-km="ចូលចិត្តធ្វើដំណើរម្នាក់ឯង និងរៀនជំនាញថ្មីៗដោយខ្លួនឯង—ខ្ញុំរីករាយនឹងការស្វែងយល់ទីកន្លែងថ្មីៗ និងជំនាញថ្មីៗដោយខ្លួនឯង។">Keen on solo travel and self-taught projects—I enjoy figuring out new places and new skills on my own.</li>
       </ul>
     </section>
 
     <section id="writing">
-      <h3>Writing</h3>
-      <p>I publish essays and analytical notes on public international law, state responsibility, and governance at <a href="https://blog.chhoryvathana.com" style="color: var(--accent);">blog.chhoryvathana.com</a>.</p>
+      <h3 data-en="Writing" data-km="សំណេរនិងអត្ថបទ">Writing</h3>
+      <p id="writingDesc" data-en="I publish essays and analytical notes on public international law, state responsibility, and governance at blog.chhoryvathana.com." data-km="ខ្ញុំផ្សាយអត្ថបទ និងកំណត់ត្រាវិភាគស្តីពីច្បាប់អន្តរជាតិសាធារណៈ ការទទួលខុសត្រូវរបស់រដ្ឋ និងអភិបាលកិច្ច នៅលើ blog.chhoryvathana.com។">I publish essays and analytical notes on public international law, state responsibility, and governance at <a href="https://blog.chhoryvathana.com" style="color: var(--accent);">blog.chhoryvathana.com</a>.</p>
       <div class="actions">
-        <a href="https://blog.chhoryvathana.com" class="btn btn-primary">Read the Blog</a>
+        <a href="https://blog.chhoryvathana.com" class="btn btn-primary" data-en="Read the Blog" data-km="អានប្លុក">Read the Blog</a>
       </div>
     </section>
 
     <section id="contact">
-      <h3>Contact</h3>
+      <h3 data-en="Contact" data-km="ទំនាក់ទំនង">Contact</h3>
       <div class="actions">
-        <a href="mailto:vathana@chhoryvathana.com" class="btn btn-primary">Email Me</a>
-        <a href="https://mastodon.social/@vathanac" rel="me noopener noreferrer" target="_blank" class="btn btn-outline">Mastodon</a>
-        <a href="/pgp.asc" download="chhoryvathana-pgp.asc" class="btn btn-outline">Download PGP Key</a>
+        <a href="mailto:vathana@chhoryvathana.com" class="btn btn-primary" data-en="Email Me" data-km="ផ្ញើអ៊ីមែល">Email Me</a>
+        <a href="https://mastodon.social/@vathanac" rel="me noopener noreferrer" target="_blank" class="btn btn-outline" data-en="Mastodon" data-km="Mastodon">Mastodon</a>
+        <a href="/pgp.asc" download="chhoryvathana-pgp.asc" class="btn btn-outline" data-en="Download PGP Key" data-km="ទាញយក PGP Key">Download PGP Key</a>
       </div>
     </section>
 
     <footer>
-      &copy; 2026 CHHORY Vathana. Built with curiosity.
+      &copy; 2026 CHHORY Vathana. <span data-en="Built with curiosity." data-km="បង្កើតឡើងដោយការចង់ដឹងចង់ឃើញ។">Built with curiosity.</span>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("langToggle");
+      const writingDesc = document.getElementById("writingDesc");
+      if (!btn) return;
+
+      const writingHtml = {
+        en: 'I publish essays and analytical notes on public international law, state responsibility, and governance at <a href="https://blog.chhoryvathana.com" style="color: var(--accent);">blog.chhoryvathana.com</a>.',
+        km: 'ខ្ញុំផ្សាយអត្ថបទ និងកំណត់ត្រាវិភាគស្តីពីច្បាប់អន្តរជាតិសាធារណៈ ការទទួលខុសត្រូវរបស់រដ្ឋ និងអភិបាលកិច្ច នៅលើ <a href="https://blog.chhoryvathana.com" style="color: var(--accent);">blog.chhoryvathana.com</a>។'
+      };
+
+      const saved = localStorage.getItem("portfolio_lang") || "en";
+
+      function applyLang(lang) {
+        const isKm = lang === "km";
+        document.documentElement.lang = isKm ? "km" : "en";
+
+        document.querySelectorAll("[data-en][data-km]").forEach((el) => {
+          el.textContent = isKm ? el.getAttribute("data-km") : el.getAttribute("data-en");
+        });
+
+        if (writingDesc) {
+          writingDesc.innerHTML = isKm ? writingHtml.km : writingHtml.en;
+        }
+
+        btn.textContent = isKm ? "ខ្មែរ → EN" : "EN → ខ្មែរ";
+        localStorage.setItem("portfolio_lang", lang);
+      }
+
+      btn.addEventListener("click", () => {
+        const current = localStorage.getItem("portfolio_lang") || "en";
+        applyLang(current === "en" ? "km" : "en");
+      });
+
+      applyLang(saved);
+    })();
+  </script>
 
 </body>
 </html>
