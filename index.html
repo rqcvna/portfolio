@@ -358,8 +358,12 @@
       <div class="actions">
         <a href="mailto:vathana@chhoryvathana.com" class="btn btn-primary">Email Me</a>
         <a href="https://mastodon.social/@vathanac" rel="me noopener noreferrer" target="_blank" class="btn btn-outline">Mastodon</a>
-        <a href="/pgp.asc" class="btn btn-outline">PGP Key</a>
+<button type="button" id="copy-pgp" class="btn btn-outline" style="cursor: pointer; font-family: inherit;">Copy PGP Key</button>
       </div>
+      <details style="margin-top: 1rem;">
+        <summary style="cursor: pointer; font-size: 0.85rem; color: var(--text-muted);">View raw public key</summary>
+        <pre id="pgp-text" style="margin-top: 0.65rem; padding: 0.85rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-size: 0.75rem; overflow-x: auto; user-select: all; color: var(--text);">Loading...</pre>
+      </details>
     </section>
 
     <footer>
