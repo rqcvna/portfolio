@@ -135,17 +135,11 @@
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 500;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     nav a:hover {
       background-color: rgba(150, 116, 88, 0.16);
-    }
-
-    nav a.active {
-      background-color: rgba(150, 116, 88, 0.24);
-      color: var(--accent);
-      font-weight: 600;
     }
 
     .lang-switch {
@@ -309,11 +303,9 @@
       display: inline-block;
       padding: 0.65rem 1.25rem;
       border-radius: 6px;
-      font-family: var(--font-en-sans), var(--font-km-body);
       font-size: 0.92rem;
       font-weight: 500;
       text-decoration: none;
-      cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -384,7 +376,7 @@
     <div>
       <div class="profile">
         <img class="avatar" src="images/avatar.jpg" alt="CHHORY Vathana" onerror="this.style.display='none'" />
-        <h1 data-en="CHHORY Vathana" data-km="ឈរ វឌ្ឍនា" data-fr="CHHORY Vathana">CHHORY Vathana</h1>
+        <h1 data-en="CHHORY Vathana" data-km="ឆយ វឌ្ឍនា" data-fr="CHHORY Vathana">CHHORY Vathana</h1>
         <p data-en="Law &amp; Administration" data-km="ច្បាប់ និងរដ្ឋបាល" data-fr="Droit &amp; Administration">Law &amp; Administration</p>
       </div>
 
@@ -409,7 +401,7 @@
   <main>
     <section id="about">
       <div class="eyebrow" data-en="Profile" data-km="ប្រវត្តិសង្ខេប" data-fr="Profil">Profile</div>
-      <h2 data-en="CHHORY Vathana" data-km="ឈរ វឌ្ឍនា" data-fr="CHHORY Vathana">CHHORY Vathana</h2>
+      <h2 data-en="CHHORY Vathana" data-km="ឆយ វឌ្ឍនា" data-fr="CHHORY Vathana">CHHORY Vathana</h2>
       <p data-en="Hello there" data-km="សួស្តី" data-fr="Bonjour">Hello there</p>
     </section>
 
@@ -454,14 +446,13 @@
       <h3 data-en="Contact" data-km="ទំនាក់ទំនង" data-fr="Contact">Contact</h3>
       <div class="actions">
         <a href="mailto:vathana@chhoryvathana.com" class="btn btn-primary" data-en="Email Me" data-km="ផ្ញើអ៊ីមែល" data-fr="Envoyer un e-mail">Email Me</a>
-        <button type="button" class="btn btn-outline" id="copyEmailBtn" data-en="Copy Email" data-km="ចម្លងអ៊ីមែល" data-fr="Copier l'e-mail">Copy Email</button>
         <a href="https://mastodon.social/@vathanac" rel="me noopener noreferrer" target="_blank" class="btn btn-outline" data-en="Mastodon" data-km="Mastodon" data-fr="Mastodon">Mastodon</a>
         <a href="/pgp.asc" download="chhoryvathana-pgp.asc" class="btn btn-outline" data-en="Download PGP Key" data-km="ទាញយក PGP Key" data-fr="Télécharger la clé PGP">Download PGP Key</a>
       </div>
     </section>
 
     <footer>
-      &copy; 2026 CHHORY Vathana. <span data-en="Built with curiosity." data-km="បង្កើតឡើងដោយការចង់ដឹងចង់ឃើញ។" data-fr="Conçu par curiosité.">Built with curiosity.</span>
+      &copy; 2026 CHHORY Vathana. <span data-en="Built with curiosity." data-km="បង្កើតឡើងដោយឆ្ងល់។។" data-fr="Conçu par curiosité.">Built with curiosity.</span>
     </footer>
   </main>
 
@@ -469,11 +460,7 @@
     (function () {
       const btn = document.getElementById("langToggle");
       const writingDesc = document.getElementById("writingDesc");
-      const copyEmailBtn = document.getElementById("copyEmailBtn");
-      const navLinks = Array.from(document.querySelectorAll("nav a[href^='#']"));
-      const sections = navLinks
-        .map((link) => document.querySelector(link.getAttribute("href")))
-        .filter(Boolean);
+      if (!btn) return;
 
       const order = ["en", "km", "fr"];
       const nextLabel = {
@@ -482,22 +469,14 @@
         fr: "FR → EN"
       };
 
-      const copiedLabel = {
-        en: "Copied!",
-        km: "បានចម្លង!",
-        fr: "Copié !"
-      };
-
       const writingHtml = {
         en: 'I publish essays and analytical notes on public international law, state responsibility, and governance at <a href="https://blog.chhoryvathana.com" style="color: var(--accent);">blog.chhoryvathana.com</a>.',
         km: 'ខ្ញុំផ្សាយអត្ថបទ និងកំណត់ត្រាវិភាគស្តីពីច្បាប់អន្តរជាតិសាធារណៈ ការទទួលខុសត្រូវរបស់រដ្ឋ និងអភិបាលកិច្ច នៅលើ <a href="https://blog.chhoryvathana.com" style="color: var(--accent);">blog.chhoryvathana.com</a>។',
         fr: 'Je publie des essais et des notes d’analyse sur le droit international public, la responsabilité de l’État et la gouvernance sur <a href="https://blog.chhoryvathana.com" style="color: var(--accent);">blog.chhoryvathana.com</a>.'
       };
 
-      function currentLang() {
-        const saved = localStorage.getItem("portfolio_lang");
-        return order.includes(saved) ? saved : "en";
-      }
+      const saved = localStorage.getItem("portfolio_lang");
+      const initial = order.includes(saved) ? saved : "en";
 
       function applyLang(lang) {
         const active = order.includes(lang) ? lang : "en";
@@ -511,65 +490,17 @@
           writingDesc.innerHTML = writingHtml[active];
         }
 
-        if (btn) {
-          btn.textContent = nextLabel[active];
-        }
-
+        btn.textContent = nextLabel[active];
         localStorage.setItem("portfolio_lang", active);
       }
 
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const nextIndex = (order.indexOf(currentLang()) + 1) % order.length;
-          applyLang(order[nextIndex]);
-        });
-      }
+      btn.addEventListener("click", () => {
+        const current = localStorage.getItem("portfolio_lang") || "en";
+        const nextIndex = (order.indexOf(current) + 1) % order.length;
+        applyLang(order[nextIndex]);
+      });
 
-      if (copyEmailBtn) {
-        copyEmailBtn.addEventListener("click", async () => {
-          const email = "vathana@chhoryvathana.com";
-          const lang = currentLang();
-          try {
-            await navigator.clipboard.writeText(email);
-          } catch (_) {
-            const temp = document.createElement("textarea");
-            temp.value = email;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand("copy");
-            document.body.removeChild(temp);
-          }
-          copyEmailBtn.textContent = copiedLabel[lang];
-          setTimeout(() => {
-            copyEmailBtn.textContent = copyEmailBtn.getAttribute("data-" + currentLang());
-          }, 1600);
-        });
-      }
-
-      if ("IntersectionObserver" in window && sections.length > 0) {
-        const setActiveLink = (id) => {
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
-          });
-        };
-
-        setActiveLink(sections[0].id);
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                setActiveLink(entry.target.id);
-              }
-            });
-          },
-          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
-        );
-
-        sections.forEach((sec) => observer.observe(sec));
-      }
-
-      applyLang(currentLang());
+      applyLang(initial);
     })();
   </script>
 
